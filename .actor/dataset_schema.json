@@ -1,0 +1,27 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "Handle": { "type": "string", "description": "Shopify URL handle" },
+      "Title": { "type": "string", "description": "Product title" },
+      "Vendor": { "type": "string", "description": "Brand / vendor" },
+      "Type": { "type": "string", "description": "Product category" },
+      "VariantSKU": { "type": "string", "description": "Variant SKU" },
+      "SupplierPrice": { "type": "string", "description": "Original supplier price" },
+      "VariantPrice": { "type": "string", "description": "Marked-up retail price (.99)" },
+      "VariantCompareAtPrice": { "type": "string", "description": "Compare-at anchor price" },
+      "ImageSrc": { "type": "string", "description": "Primary product image URL" },
+      "Status": { "type": "string", "description": "Shopify import status" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Shopify Import Ready Products",
+      "transformation": {
+        "fields": ["Handle", "Title", "Vendor", "Type", "VariantSKU", "SupplierPrice", "VariantPrice", "VariantCompareAtPrice", "ImageSrc", "Status"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

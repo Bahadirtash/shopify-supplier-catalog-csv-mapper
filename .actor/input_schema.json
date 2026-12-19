@@ -1,0 +1,26 @@
+{
+  "title": "Shopify & Supplier Catalog Mapper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "supplierUrl": {
+      "title": "Supplier or Shopify Store URL",
+      "type": "string",
+      "description": "Public supplier or Shopify storefront URL to extract and map.",
+      "editor": "textfield",
+      "default": "https://helmboots.com"
+    },
+    "retailMarkupMultiplier": {
+      "title": "Retail Price Markup Multiplier",
+      "type": "integer",
+      "description": "Price multiplier applied before .99 psychological rounding (e.g. 2 = 2x markup).",
+      "default": 2
+    },
+    "maxProducts": {
+      "title": "Max Products to Map",
+      "type": "integer",
+      "description": "Maximum number of catalog items to extract (1-200).",
+      "default": 15
+    }
+  }
+}

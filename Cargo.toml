@@ -1,0 +1,17 @@
+[package]
+name = "shopify-supplier-catalog-csv-mapper"
+version = "1.0.0"
+edition = "2021"
+description = "100% Pure Rust Supplier Store & E-Commerce Catalog to Official Shopify Product Import Dataset Mapper & MCP Server"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

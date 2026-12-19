@@ -1,0 +1,8 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Shopify & Supplier Catalog Mapper MCP", "version": "1.0.0" },
+  "paths": {
+    "/": { "get": { "operationId": "health", "responses": { "200": { "description": "Ready" } } } },
+    "/mcp": { "post": { "operationId": "mcp", "responses": { "200": { "description": "JSON-RPC 2.0 response" } } } }
+  }
+}

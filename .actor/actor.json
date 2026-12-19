@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-supplier-catalog-csv-mapper",
+  "title": "Shopify & Supplier Store Catalog Extractor + Retail Markup Mapper",
+  "description": "100% Pure Rust e-commerce catalog extractor that scrapes supplier stores into ready-to-import Shopify Product CSV/Dataset rows with smart .99 retail markups.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Shopify Import Ready Product Dataset",
+    "properties": {
+      "products": {
+        "type": "string",
+        "title": "Mapped Shopify Products",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}
