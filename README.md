@@ -1,5 +1,7 @@
 # 🦀 Shopify & Supplier Storefront to Import-Ready CSV/JSON Margin Mapper (`100% Rust`)
 
+[![Bahadirtash/shopify-supplier-catalog-csv-mapper MCP server](https://glama.ai/mcp/servers/Bahadirtash/shopify-supplier-catalog-csv-mapper/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/shopify-supplier-catalog-csv-mapper)
+
 Zero-overhead **100% Pure Rust** e-commerce catalog normalizer and **Standby MCP Server (`/mcp`)** for dropshippers, wholesale B2B distributors, and Shopify migration agencies.
 
 ## Key Capabilities
@@ -22,3 +24,9 @@ Zero-overhead **100% Pure Rust** e-commerce catalog normalizer and **Standby MCP
 
 ## Enterprise GS1 GTIN-14 & ERP Catalog Suite
 For offline ERP barcode/GTIN-14 check-digit validation and bulk catalog tools, visit **[BahaTech OmniServices](https://omni.bahatechsoftware.com/)**.
+
+---
+
+## Inspect & Test Online (Glama MCP Directory)
+
+Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/shopify-supplier-catalog-csv-mapper) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
