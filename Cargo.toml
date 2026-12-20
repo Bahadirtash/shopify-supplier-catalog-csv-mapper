@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2021"
 description = "100% Pure Rust Supplier Store & E-Commerce Catalog to Official Shopify Product Import Dataset Mapper & MCP Server"
 license = "MIT"
+repository = "https://github.com/Bahadirtash/shopify-supplier-catalog-csv-mapper"
+homepage = "https://omni.bahatechsoftware.com"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["shopify", "csv", "ecommerce", "catalog", "mcp"]
+
+[workspace]
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
