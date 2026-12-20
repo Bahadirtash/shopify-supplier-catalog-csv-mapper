@@ -1,0 +1,49 @@
+name: "BahaTech Supplier JSON to Shopify CSV Auto-Pricer"
+description: "Convert supplier storefront catalogs into margin-priced Shopify import CSV rows in 100% pure Rust."
+author: "BahaTech Software LLC"
+branding:
+  icon: "shopping-bag"
+  color: "green"
+inputs:
+  supplier_url:
+    description: "Public supplier or Shopify storefront URL to map"
+    required: true
+    default: "https://helmboots.com"
+  retail_markup_multiplier:
+    description: "Retail markup multiplier before .99 rounding (e.g. 1.45)"
+    required: false
+    default: "1.45"
+runs:
+  using: "composite"
+  steps:
+    - name: Build & Run Rust Shopify CSV Mapper
+      shell: bash
+      env:
+        SUPPLIER_URL: ${{ inputs.supplier_url }}
+        MARKUP: ${{ inputs.retail_markup_multiplier }}
+        PORT: "18085"
+      run: |
+        set -euo pipefail
+        cargo build --release --manifest-path "${{ github.action_path }}/Cargo.toml"
+        BIN="${{ github.action_path }}/target/release/shopify-supplier-catalog-csv-mapper"
+        "${BIN}" >/tmp/bt_action.log 2>&1 &
+        PID=$!
+        trap 'kill "$PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 30); do
+          if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then break; fi
+          sleep 0.2
+        done
+        PAYLOAD=$(jq -n --arg url "$SUPPLIER_URL" --argjson mult "$MARKUP" \
+          '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"map_supplier_to_shopify",arguments:{supplierUrl:$url,retailMarkupMultiplier:$mult}}}')
+        RES=$(curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "http://127.0.0.1:${PORT}/mcp")
+        echo "$RES"
+        {
+          echo "## BahaTech Supplier Catalog to Shopify CSV Mapper"
+          echo "- **Supplier URL:** ${SUPPLIER_URL}"
+          echo '```json'
+          echo "$RES" | jq -r '.result.content[0].text // .' | head -n 120
+          echo '```'
+          echo ""
+          echo "---"
+          echo "🚀 **Enterprise Upgrade:** [Snap2Shopify Full Offline Studio ($129 Lifetime)](https://omni.bahatechsoftware.com/supplier-to-shopify-mapper.html) | [Apify Cloud API](https://apify.com/bahatech/shopify-supplier-catalog-csv-mapper)"
+        } >> "$GITHUB_STEP_SUMMARY"
