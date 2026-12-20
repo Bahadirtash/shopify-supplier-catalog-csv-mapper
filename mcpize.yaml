@@ -1,0 +1,18 @@
+version: 1
+name: shopify-supplier-catalog-csv-mapper
+description: "100% Rust Shopify and supplier catalog to import-ready CSV with margin mapping."
+runtime: container
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: /usr/local/bin/actor-bin
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xaDeB173949D1a810C77f4DF1647BdF011eb010de"
+  asset: usdc
+  tools:
+    - name: map_supplier_to_shopify
+      price: "0.03"
+      description: "Map a supplier storefront catalog to Shopify CSV rows with retail markup"

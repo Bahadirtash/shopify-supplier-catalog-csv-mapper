@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bahatechsoftware.omni/shopify-supplier-catalog-csv-mapper",
+  "title": "Shopify Storefront to CSV & Margin Mapper",
+  "description": "100% Rust Shopify & supplier storefront catalog to import-ready CSV & margin MCP server.",
+  "repository": {
+    "url": "https://github.com/Bahadirtash/shopify-supplier-catalog-csv-mapper",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/bahatech/shopify-supplier-catalog-csv-mapper",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bahatech--shopify-supplier-catalog-csv-mapper.apify.actor/mcp"
+    }
+  ]
+}
