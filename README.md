@@ -61,7 +61,7 @@ Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/se
 ## Official Packages, Extensions & Pro License
 
 - **crates.io (100% Pure Rust CLI):** `cargo install shopify-supplier-catalog-csv-mapper` — [https://crates.io/crates/shopify-supplier-catalog-csv-mapper](https://crates.io/crates/shopify-supplier-catalog-csv-mapper)
-- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/shopify-supplier-catalog-csv-mapper](https://glama.ai/mcp/servers/@Bahadirtash/shopify-supplier-catalog-csv-mapper)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/Bahadirtash/shopify-supplier-catalog-csv-mapper](https://glama.ai/mcp/servers/Bahadirtash/shopify-supplier-catalog-csv-mapper)
 - **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/snap2shopify/](https://addons.mozilla.org/en-US/firefox/addon/snap2shopify/)
 - **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/namespace/bahatech](https://open-vsx.org/namespace/bahatech)
 - **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
