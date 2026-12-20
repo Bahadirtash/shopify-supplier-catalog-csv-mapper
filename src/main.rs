@@ -1,3 +1,4 @@
+mod guard;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -105,11 +106,7 @@ pub fn scrape_store_to_shopify(store_url: &str, multiplier: f64, round_99: bool,
         format!("https://{base}/products.json?limit={}", max_items.min(250))
     };
 
-    let raw = Command::new("/usr/bin/curl")
-        .args(["-sSL", "--max-time", "12", "-A", "Mozilla/5.0 (compatible; BahaTechSnap2Shopify/1.0)", &url])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let raw = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechSnap2Shopify/1.0)", 12, false, false);
 
     let rows = map_products_json_to_shopify(&raw, multiplier, round_99, max_items);
     if !rows.is_empty() {
@@ -117,11 +114,7 @@ pub fn scrape_store_to_shopify(store_url: &str, multiplier: f64, round_99: bool,
     }
 
     // Fallback: extract `<title>` from standard product page so any URL produces a clean mapped row
-    let page = Command::new("/usr/bin/curl")
-        .args(["-sSL", "--max-time", "10", "-A", "Mozilla/5.0", base])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let page = guard::safe_curl(base, "Mozilla/5.0", 10, false, false);
     let title = page
         .split("<title>")
         .nth(1)
@@ -248,10 +241,14 @@ fn handle_http(mut stream: TcpStream) {
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
     let mut content_len = 0usize;
+    let mut gw_secret = String::new();
     loop {
         let mut line = String::new();
         if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" || line == "\n" {
             break;
+        }
+        if line.to_ascii_lowercase().starts_with("x-mcpize-proxy-secret:") {
+            gw_secret = line.splitn(2, ':').nth(1).unwrap_or("").trim().to_string();
         }
         if let Some((k, v)) = line.split_once(':') {
             if k.trim().eq_ignore_ascii_case("content-length") {
@@ -274,6 +271,10 @@ fn handle_http(mut stream: TcpStream) {
 
     if method == "GET" {
         send(&mut stream, 200, r#"{"service":"shopify-supplier-catalog-csv-mapper","status":"ready","engine":"100% Rust"}"#);
+        return;
+    }
+    if method == "POST" && path.starts_with("/mcp") && !guard::gateway_allows(&gw_secret) {
+        send(&mut stream, 401, r#"{"error":"unauthorized gateway"}"#);
         return;
     }
     if method == "POST" && path.starts_with("/mcp") {
